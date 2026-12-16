@@ -1,0 +1,4 @@
+<%- include('head') %><section class="panel narrow">
+<% if(mode==='wait'){ %><h1>Angalia simu yako</h1><p>Weka PIN kuthibitisha malipo. Ukurasa huu unajikagua wenyewe.</p><script>setTimeout(()=>location.reload(),5000)</script>
+<% }else{ %><h1><%= mode==='login'?'Ingia':'Fungua akaunti' %></h1><form method="post" class="stack"><% if(mode==='register'){ %><input name="name" placeholder="Jina" required><% } %><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Nywila" required><button><%= mode==='login'?'Ingia':'Jiunge' %></button></form><% } %>
+</section><%- include('foot') %>

@@ -1,0 +1,6 @@
+<%- include('head') %>
+<div class="bar"><h1>Tazama sasa</h1><form><input name="q" value="<%= q %>" placeholder="Tafuta video" aria-label="Tafuta"></form></div>
+<p class="tabs"><% [['','Zote'],['free','FREE'],['vip','VIP']].forEach(([k,n])=>{ %><a href="/?type=<%= k %>" class="<%= (type||'')===k?'on':'' %>"><%= n %></a><% }) %></p>
+<div class="grid"><% videos.forEach(v=>{ %><a class="card" href="/video/<%= v.id %>"><div class="thumb"><img src="<%= v.img %>" alt="" loading="lazy"><span class="tag <%= v.vip?'vip':'' %>"><%= v.vip?'VIP':'FREE' %></span></div><h3><%= v.title %></h3><small><%= v.vip?'TZS '+v.price.toLocaleString():'Bure' %></small></a><% }) %></div>
+<% if(!videos.length){ %><p>Hakuna video bado.</p><% } %>
+<%- include('foot') %>

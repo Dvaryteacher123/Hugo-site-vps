@@ -1,0 +1,5 @@
+<!doctype html><html lang="sw"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><%= site %></title><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/style.css"></head><body>
+<header><a class="logo" href="/"><%= site %></a><nav>
+<details id="bell" data-t="<%= notes[0]?notes[0].createdAt.getTime():0 %>"><summary aria-label="Notifications">🔔<i hidden></i></summary><div class="drop"><% notes.forEach(n=>{ %><p><b><%= n.title %></b><br><%= n.body %><br><small><%= n.createdAt.toLocaleDateString('sw-TZ') %></small></p><% }) %><% if(!notes.length){ %><p>Hakuna taarifa bado.</p><% } %></div></details>
+<% if(user){ %><% if(user.role!=='user'){ %><a href="/admin">Admin</a><% } %><form method="post" action="/logout"><button class="ghost">Toka</button></form><% }else{ %><a href="/login">Ingia</a><a class="btn" href="/register">Jiunge</a><% } %></nav></header>
+<main><% if(msg){ %><p class="flash" role="status"><%= msg %></p><% } %>

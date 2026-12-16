@@ -1,0 +1,2 @@
+{"name":"video-site","version":"1.0.0","main":"server.js","scripts":{"start":"node server.js"},"engines":{"node":">=18"},
+"dependencies":{"bcryptjs":"^2.4.3","connect-mongo":"^5","dotenv":"^16","ejs":"^3.1.10","express":"^5.1.0","express-rate-limit":"^7","express-session":"^1.18.1","ffmpeg-static":"^5","mongoose":"^8","multer":"^2"}}

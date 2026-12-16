@@ -1,0 +1,4 @@
+</main><script>
+const b=document.getElementById('bell'),d=b.querySelector('i');let s=0;try{s=+localStorage.seen||0}catch{}
+d.hidden=+b.dataset.t<=s;b.addEventListener('toggle',()=>{if(b.open){d.hidden=true;try{localStorage.seen=b.dataset.t}catch{}}});
+</script></body></html>

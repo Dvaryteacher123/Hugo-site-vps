@@ -1,0 +1,8 @@
+<%- include('head') %>
+<div class="player"><video id="p" src="<%= src %>" poster="<%= poster %>" controls playsinline controlsList="nodownload"></video>
+<% if(!full){ %><div id="wall" hidden><h2>Endelea kuangalia</h2><p>Dakika za bure zimeisha. Lipia TZS <%= v.price.toLocaleString() %> upate video yote.</p>
+<% if(user){ %><form method="post" action="/video/<%= v.id %>/pay"><input name="phone" inputmode="tel" placeholder="07XXXXXXXX" required><button>Lipa sasa</button></form><% }else{ %><a class="btn" href="/register">Jiunge ili ulipe</a> <a href="/login">Nina akaunti</a><% } %></div><% } %></div>
+<h1><%= v.title %> <span class="tag <%= v.vip?'vip':'' %>"><%= v.vip?'VIP':'FREE' %></span></h1><p><%= v.description %></p>
+<% if(!full){ %><p>Unatazama preview ya dakika <%= Math.max(1,Math.round(v.previewSec/60)) %>. <button class="ghost" id="buy">Lipia video yote</button></p>
+<script>const w=document.getElementById('wall'),p=document.getElementById('p'),show=()=>{p.pause();if(document.fullscreenElement)document.exitFullscreen();w.hidden=false};p.onended=show;document.getElementById('buy').onclick=show</script><% } %>
+<%- include('foot') %>
